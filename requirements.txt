@@ -1,4 +1,8 @@
+# Runtime dependencies
 google-api-python-client>=2.0
 google-auth-httplib2>=0.1
 google-auth-oauthlib>=1.0
-openpyxl>=3.1        # optional: only needed for .xlsx files
+openpyxl>=3.1                # for .xlsx file support
+
+# Build dependency (only needed to package the standalone app)
+pyinstaller>=6.0

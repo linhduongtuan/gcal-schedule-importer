@@ -109,8 +109,19 @@ def _extract_group(raw_group):
 def load_schedule_csv(filepath):
     """Load schedule from a CSV file. Returns list of tuples."""
     schedule = []
-    with open(filepath, encoding="utf-8-sig") as f:
-        reader = csv.DictReader(f)
+    # Try UTF-8 first, fall back to common Windows encodings
+    for enc in ("utf-8-sig", "utf-8", "cp1252", "latin-1"):
+        try:
+            with open(filepath, encoding=enc) as f:
+                f.read()
+            break
+        except (UnicodeDecodeError, UnicodeError):
+            continue
+    with open(filepath, encoding=enc) as f:
+        sample = f.read(1024)
+        delimiter = ';' if ';' in sample.split('\n')[0] else ','
+    with open(filepath, encoding=enc) as f:
+        reader = csv.DictReader(f, delimiter=delimiter)
         # Normalise header names (strip whitespace)
         reader.fieldnames = [h.strip() for h in reader.fieldnames]
         missing = [c for c in REQUIRED_COLUMNS if c not in reader.fieldnames]

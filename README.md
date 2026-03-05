@@ -170,10 +170,14 @@ gcal-schedule-importer/
 
 | Problem | Solution |
 |---------|----------|
-| `credentials.json` not found | Download from Google Cloud Console → place next to the app/script |
+| `credentials.json` not found | Download from Google Cloud Console → place next to the app/script. Or use the **"Browse credentials.json…"** button in the GUI. |
 | Token expired | Delete `token.pickle` and run again |
-| 403 / consent screen errors | Add your email as a test user in Google Cloud OAuth consent screen |
+| 403 / consent screen errors | Add your email as a test user in Google Cloud OAuth consent screen. If you can't find "Test users", look under the **"Audience"** tab, or click **"Publish App"** to remove the restriction. |
+| `CSV is missing columns` | Ensure your CSV has headers: `code,name,credits,group,room,periods,day,week_range`. Both `,` and `;` delimiters are auto-detected. |
+| `utf-8 codec can't decode byte` | Re-export your CSV with UTF-8 encoding. The app auto-detects UTF-8, Windows-1252, and Latin-1. |
 | Duplicate events | Run `remove_from_gcal.py` to clean up, then re-import |
 | Periods show as dates (`01-May`) | Auto-fixed by the app. To prevent: format column as Text in Excel |
 | macOS blocks the app | Right-click → Open, or `xattr -cr` the `.app`, or System Settings → Open Anyway |
 | Windows SmartScreen warning | Click **More info → Run anyway** |
+
+> **📖 For a detailed step-by-step guide to getting `credentials.json`, see [HOW_TO_GET_CREDENTIALS.md](HOW_TO_GET_CREDENTIALS.md) (English) or [HOW_TO_GET_CREDENTIALS_VI.md](HOW_TO_GET_CREDENTIALS_VI.md) (Tiếng Việt).**
